@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Garden for Sandhya Didi</title>
+
+<style>
+
+/* GENERAL STYLING */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Georgia, serif;
+
+  background: linear-gradient(
+    180deg,
+    #e9a9b9,
+    #f7c6a5,
+    #e8c8df,
+    #a9a6c9
+  );
+
+  color: #704966;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* MAIN CARD */
+
+.container {
+  width: 100%;
+  max-width: 720px;
+  padding: 40px 25px;
+  text-align: center;
+
+  background: rgba(255,255,255,0.42);
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: 30px;
+
+  backdrop-filter: blur(12px);
+
+  box-shadow: 0 15px 50px #71476530;
+
+  animation: fadeIn 1.2s ease;
+}
+
+/* TEXT */
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  color: #774b70;
+  margin: 15px 0;
+}
+
+h2 {
+  color: #986783;
+  margin: 18px 0;
+}
+
+h3 {
+  color: #93677e;
+  margin-top: 20px;
+}
+
+p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin: 15px 0;
+}
+
+.small-heading {
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  color: #a0788f;
+}
+
+/* BUTTONS */
+
+button {
+  padding: 15px 32px;
+  margin-top: 25px;
+
+  border: 1px solid white;
+  border-radius: 40px;
+
+  background: linear-gradient(
+    135deg,
+    #fff2e9,
+    #f5d6e6
+  );
+
+  color: #875575;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+
+  cursor: pointer;
+
+  box-shadow: 0 7px 22px #87557540;
+
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 12px 30px #87557560;
+}
+
+/* OPENING SCREEN */
+
+.decoration {
+  font-size: 2.5rem;
+  color: #fff5d6;
+  margin-bottom: 20px;
+  animation: sparkle 2s infinite alternate;
+}
+
+.bottom-decoration {
+  font-size: 1.8rem;
+  margin-top: 40px;
+}
+
+/* SCREEN SWITCHING */
+
+.hidden {
+  display: none !important;
+}
+
+.screen {
+  animation: fadeIn 1.3s ease;
+}
+
+/* SUN */
+
+.sun {
+  font-size: 4rem;
+  color: #fff1b5;
+  text-shadow: 0 0 35px #fff0a0;
+  animation: glow 3s infinite alternate;
+}
+
+/* GARDEN */
+
+.garden-scene {
+  position: relative;
+  height: 230px;
+  margin: 30px 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+
+  gap: 8px;
+  padding-bottom: 35px;
+
+  overflow: hidden;
+  border-radius: 25px;
+
+  background: linear-gradient(
+    180deg,
+    #f8d8c7,
+    #e8b9c9,
+    #b4b3c7,
+    #8d9c85
+  );
+}
+
+/* CLOUDS */
+
+.cloud {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.7;
+  animation: floatCloud 8s ease-in-out infinite alternate;
+}
+
+.cloud-one {
+  top: 15px;
+  left: 10%;
+}
+
+.cloud-two {
+  top: 45px;
+  right: 12%;
+  animation-delay: 2s;
+}
+
+/* FLOWERS */
+
+.flower {
+  position: relative;
+  z-index: 2;
+
+  font-size: clamp(2rem, 7vw, 3.5rem);
+
+  transform-origin: bottom center;
+
+  animation: sway 3s ease-in-out infinite alternate;
+}
+
+.flower:nth-of-type(2) { animation-delay: 0.4s; }
+.flower:nth-of-type(3) { animation-delay: 0.8s; }
+.flower:nth-of-type(4) { animation-delay: 0.2s; }
+.flower:nth-of-type(5) { animation-delay: 0.6s; }
+.flower:nth-of-type(6) { animation-delay: 1s; }
+
+/* GROUND */
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 42px;
+
+  background: linear-gradient(
+    180deg,
+    #91a77e,
+    #637d69
+  );
+
+  border-radius: 50% 50% 0 0;
+}
+
+/* BIRTHDAY MESSAGE */
+
+.message {
+  padding: 22px;
+  margin-top: 20px;
+  border-radius: 22px;
+
+  background: rgba(255,250,240,0.65);
+  border: 1px solid #ffffff90;
+}
+
+/* FOOTER */
+
+.footer {
+  font-size: 0.8rem;
+  color: #956e88;
+  margin-top: 25px;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-7deg);
+  }
+
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 15px #fff0a0;
+  }
+
+  to {
+    text-shadow: 0 0 40px #fff0a0;
+  }
+}
+
+@keyframes sparkle {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+@keyframes floatCloud {
+  from { transform: translateX(-10px); }
+  to { transform: translateX(15px); }
+}
+
+/* MOBILE SUPPORT */
+
+@media (max-width: 480px) {
+  .container {
+    padding: 28px 16px;
+  }
+
+  .garden-scene {
+    gap: 3px;
+  }
+
+  p {
+    font-size: 0.96rem;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <!-- OPENING SCREEN -->
+
+  <section id="welcome" class="screen">
+
+    <div class="decoration">✦ ❀ ✦</div>
+
+    <p class="small-heading">
+      A LITTLE SURPRISE FOR YOU
+    </p>
+
+    <h1>A Little Garden</h1>
+
+    <h2>For Sandhya Didi 🌷</h2>
+
+    <p>
+      Some wishes may arrive late,
+      but they're still sent with warmth.
+    </p>
+
+    <button id="enterBtn">
+      Enter the Garden ✨
+    </button>
+
+    <div class="bottom-decoration">
+      🌸 ✧ 🌷 ✧ 🌸
+    </div>
+
+  </section>
+
+
+  <!-- BIRTHDAY GARDEN -->
+
+  <section id="garden" class="screen hidden">
+
+    <div class="sun">☀</div>
+
+    <p class="small-heading">
+      A GARDEN FULL OF WISHES
+    </p>
+
+    <h1>Happy Belated Birthday!</h1>
+
+    <p>
+      A little garden, just for you.
+    </p>
+
+
+    <!-- FLOWER GARDEN -->
+
+    <div class="garden-scene">
+
+      <div class="cloud cloud-one">☁</div>
+      <div class="cloud cloud-two">☁</div>
+
+      <div class="flower">🌹</div>
+      <div class="flower">🌷</div>
+      <div class="flower">🌻</div>
+      <div class="flower">🌼</div>
+      <div class="flower">🌸</div>
+      <div class="flower">🌺</div>
+
+      <div class="ground"></div>
+
+    </div>
+
+
+    <!-- BIRTHDAY MESSAGE -->
+
+    <div class="message">
+
+      <h2>Oops... I'm late! 😂</h2>
+
+      <p>
+        My birthday wishes took the scenic route,
+        but they finally made it!
+      </p>
+
+      <p>
+        Wishing you happiness, laughter,
+        and countless beautiful moments
+        throughout the year.
+      </p>
+
+      <h3>With warm wishes,</h3>
+
+      <h2>For Sandhya Didi 💐</h2>
+
+    </div>
+
+
+    <!-- MUSIC CONTROL -->
+
+    <button id="musicBtn">
+      🎵 Play Music
+    </button>
+
+    <p class="footer">
+      Made with warm wishes and a little creativity ♡
+    </p>
+
+  </section>
+
+</main>
+
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="birthday-piano.mp3" type="audio/mpeg">
+  Your browser does not support audio.
+</audio>
+
+
+<script>
+
+// ===== GET ELEMENTS =====
+
+const enterBtn = document.getElementById("enterBtn");
+const welcome = document.getElementById("welcome");
+const garden = document.getElementById("garden");
+
+const musicBtn = document.getElementById("musicBtn");
+const bgMusic = document.getElementById("bgMusic");
+
+let musicPlaying = false;
+
+
+// ===== ENTER THE GARDEN =====
+
+enterBtn.addEventListener("click", async function() {
+
+  // Switch screens
+  welcome.classList.add("hidden");
+  garden.classList.remove("hidden");
+
+  // Start the real piano instrumental
+  try {
+
+    bgMusic.volume = 0.35;
+
+    await bgMusic.play();
+
+    musicPlaying = true;
+
+    musicBtn.textContent = "⏸ Pause Music";
+
+  } catch (error) {
+
+    console.error("Music could not start:", error);
+
+    musicBtn.textContent = "🎵 Play Music";
+
+  }
+
+});
+
+
+// ===== MUSIC PLAY / PAUSE =====
+
+musicBtn.addEventListener("click", async function() {
+
+  if (musicPlaying) {
+
+    bgMusic.pause();
+
+    musicPlaying = false;
+
+    musicBtn.textContent = "🎵 Play Music";
+
+  } else {
+
+    try {
+
+      await bgMusic.play();
+
+      musicPlaying = true;
+
+      musicBtn.textContent = "⏸ Pause Music";
+
+    } catch (error) {
+
+      console.error("Music playback failed:", error);
+
+      musicBtn.textContent = "🎵 Try Again";
+
+    }
+
+  }
+
+});
+
+
+// ===== HANDLE MUSIC ERRORS =====
+
+bgMusic.addEventListener("error", function() {
+
+  console.error(
+    "Audio file not found. Check birthday-piano.mp3"
+  );
+
+  musicBtn.textContent = "🎵 Music unavailable";
+
+});
+
+</script>
+
+</body>
+</html>
